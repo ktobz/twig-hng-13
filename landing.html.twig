@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Ticket Manager</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Ticket Manager</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ path('login') }}">Login</a></li>
+                <li><a href="{{ path('register') }}">Register</a></li>
+                <li><a href="{{ path('dashboard') }}">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Your one-stop solution for managing tickets</h2>
+            <p>Effortlessly create, view, edit, and delete tickets with our user-friendly interface.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; {{ "now"|date("Y") }} Ticket Manager. All rights reserved.</p>
+    </footer>
+</body>
+</html>

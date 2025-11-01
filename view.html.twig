@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ ticket.title }}</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+</head>
+<body>
+    {% include 'base.html.twig' %}
+
+    <div class="ticket-view">
+        <h1>{{ ticket.title }}</h1>
+        <p><strong>Description:</strong> {{ ticket.description }}</p>
+        <p><strong>Status:</strong> {{ ticket.status }}</p>
+        <p><strong>Created At:</strong> {{ ticket.createdAt|date('Y-m-d H:i') }}</p>
+        <p><strong>Updated At:</strong> {{ ticket.updatedAt|date('Y-m-d H:i') }}</p>
+
+        <div class="actions">
+            <a href="{{ path('ticket_edit', { id: ticket.id }) }}" class="btn">Edit</a>
+            <a href="{{ path('ticket_delete', { id: ticket.id }) }}" class="btn btn-danger">Delete</a>
+            <a href="{{ path('ticket_index') }}" class="btn">Back to Tickets</a>
+        </div>
+    </div>
+</body>
+</html>

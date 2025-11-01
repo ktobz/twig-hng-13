@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+</head>
+<body>
+    {% extends 'base.html.twig' %}
+
+    {% block body %}
+    <div class="container">
+        <h1>Dashboard</h1>
+        <div class="dashboard-overview">
+            <h2>Welcome, {{ app.user.username }}!</h2>
+            <p>Here is a summary of your tickets:</p>
+            <div class="ticket-summary">
+                <div class="summary-item">
+                    <h3>Total Tickets</h3>
+                    <p>{{ totalTickets }}</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Open Tickets</h3>
+                    <p>{{ openTickets }}</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Closed Tickets</h3>
+                    <p>{{ closedTickets }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="ticket-actions">
+            <h2>Manage Tickets</h2>
+            <a href="{{ path('ticket_index') }}" class="btn">View All Tickets</a>
+            <a href="{{ path('ticket_new') }}" class="btn">Create New Ticket</a>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

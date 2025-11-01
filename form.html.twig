@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if ticket.id is defined %}Edit Ticket{% else %}Create Ticket{% endif %}</title>
+</head>
+<body>
+    <h1>{% if ticket.id is defined %}Edit Ticket{% else %}Create Ticket{% endif %}</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">{% if ticket.id is defined %}Update Ticket{% else %}Create Ticket{% endif %}</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('ticket_index') }}">Back to Ticket List</a>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <form action="{{ path('auth_login') }}" method="post">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="_username" required>
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="_password" required>
+            </div>
+            <div>
+                <button type="submit">Login</button>
+            </div>
+        </form>
+        <div>
+            <a href="{{ path('auth_register') }}">Register</a>
+        </div>
+    </div>
+</body>
+</html>
